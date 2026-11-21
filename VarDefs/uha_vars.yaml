@@ -2305,7 +2305,7 @@ commands:   # command channel (CMD_spec.md); requests to the target node, feedba
     type: float
     min: 5
     max: 25
-    step: 0.5
+    step: 0.1
     unit: '°C'
     state: ST_UP_REQ_DAY_C
     category: heating
@@ -2316,7 +2316,7 @@ commands:   # command channel (CMD_spec.md); requests to the target node, feedba
     type: float
     min: 5
     max: 25
-    step: 0.5
+    step: 0.1
     unit: '°C'
     state: ST_UP_REQ_NIGHT_C
     category: heating
@@ -2327,7 +2327,7 @@ commands:   # command channel (CMD_spec.md); requests to the target node, feedba
     type: float
     min: 5
     max: 25
-    step: 0.5
+    step: 0.1
     unit: '°C'
     state: ST_DOWN_REQ_DAY_C
     category: heating
@@ -2338,7 +2338,7 @@ commands:   # command channel (CMD_spec.md); requests to the target node, feedba
     type: float
     min: 5
     max: 25
-    step: 0.5
+    step: 0.1
     unit: '°C'
     state: ST_DOWN_REQ_NIGHT_C
     category: heating
@@ -2349,7 +2349,7 @@ commands:   # command channel (CMD_spec.md); requests to the target node, feedba
     type: float
     min: 150
     max: 250
-    step: 5
+    step: 1
     unit: '°C'
     state: ST_EXHAUST_SET_C
     category: heating
@@ -2381,7 +2381,7 @@ commands:   # command channel (CMD_spec.md); requests to the target node, feedba
     type: float
     min: 0
     max: 15
-    step: 0.5
+    step: 1
     unit: '°C'
     state: ST_AKUPACK_SET_DAY_C
     category: heating
@@ -2392,7 +2392,7 @@ commands:   # command channel (CMD_spec.md); requests to the target node, feedba
     type: float
     min: 0
     max: 15
-    step: 0.5
+    step: 1
     unit: '°C'
     state: ST_AKUPACK_SET_NIGHT_C
     category: heating
