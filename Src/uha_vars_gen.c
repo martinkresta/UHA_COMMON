@@ -220,7 +220,7 @@ const sVarMeta VarMeta[VARS_COUNT] =
   { &Vars2.HomeEnergy.Storage.OptCharging_A,      304, 2000,  6000,  VT_FLOAT,  NODEID_ELECON,    0 },
   { &Vars2.HomeEnergy.Storage.Capacity_Ah,        305, 2000,  6000,  VT_FLOAT,  NODEID_ELECON,    0 },
   { &Vars2.HomeEnergy.Storage.BalancedToday,      306, 2000,  6000,  VT_BOOL,   NODEID_ELECON,    0 },
-  { &Vars2.HomeEnergy.Storage.Voltage_V,          307, 1000,  3000,  VT_FLOAT,  NODEID_ELECON,    0 },
+  { &Vars2.HomeEnergy.Storage.Voltage_V,          307, 1000,  3000,  VT_FLOAT,  NODEID_ELECON,    VMF_ON_CAN },
   { &Vars2.HomeEnergy.Load.Power_W,               308, 1000,  3000,  VT_FLOAT,  NODEID_ELECON,    0 },
   { &Vars2.HomeEnergy.Load.Cons_Wh,               309, 2000,  6000,  VT_FLOAT,  NODEID_ELECON,    0 },
   { &Vars2.HomeEnergy.Pv.Power_W,                 310, 1000,  3000,  VT_FLOAT,  NODEID_ELECON,    0 },

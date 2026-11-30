@@ -601,8 +601,8 @@ groups:
             legacy_scale: 10
             period_ms: 1000
             log_s: 60
-            on_can: false
-            receivers: [RPI]
+            on_can: true    # TECHM ELHEATER: coil current / power from U (feature/elheater-power)
+            receivers: [TECHM, RPI]
       Load:
         vars:
           - id: 308

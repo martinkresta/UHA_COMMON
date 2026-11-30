@@ -8,7 +8,7 @@ pushed, not flashed, YAML not deployed to the Pi**.
 
 | Node | Version | CRC | Size | Change |
 |------|---------|-----|------|--------|
-| ELECON | v002.05 | `0xE8BE6412` | 92860 B (+0) | VARS2 table only |
+| ELECON | v002.05 | `0x9F56DD82` | 92860 B (+0) | VARS2 table only (rebuilt 13:39: `STRG1_VOLTAGE_V` on CAN) |
 | ELECON_D | v002.04 | `0x7EA499E5` | 111756 B (+760) | VARS2 table + Axpert polling |
 | IOBOARD_D | v002.04 | `0xA8F877FF` | 66212 B (+64, step 3c table entries) | VARS2 table only |
 
@@ -35,11 +35,11 @@ variable in the YAML, no group split needed. `gen_all.py` regenerated, validator
 
 | | before | after |
 |--|--|--|
-| CAN (250 kbit/s, ~130 bit per 8-byte frame) | 71.2 frames/s (~3.7 %) | 82.7 frames/s (~4.3 %) |
+| CAN (250 kbit/s, ~130 bit per 8-byte frame) | 71.2 frames/s (~3.7 %) | 83.7 frames/s (~4.4 %) |
 | ELECON -> RPi serial (115200 Bd, 14-byte RPISERP frame = 140 bit) | 113.2 frames/s (~13.8 %) | 135.2 frames/s (~16.4 %) |
 
 The task expected ~120 frames/s on CAN: most of the faster ELECON variables are `on_can: false`, so they load only
-the serial link, not CAN. Per node on CAN after: ELECON_D 43.8/s (VARS2 limit 200/s), ELECON 7.5/s. Serial: well
+the serial link, not CAN. Per node on CAN after: ELECON_D 43.8/s (VARS2 limit 200/s), ELECON 8.5/s (`STRG1_VOLTAGE_V` moved to CAN for TECHM, see `ASW_TECHM/tasks/techm_elheater_power.md`). Serial: well
 below the ~800 frames/s capacity; ELECON's tunnel limit is 4 local frames per 10 ms, TX FIFO 64 frames.
 
 ## Part 2 - Axpert polling (ELECON_D)
