@@ -1144,7 +1144,7 @@ groups:
         field: Load_A
         legacy: VAR_EL_HEATER_POWER
         unit: A
-        period_ms: 3000
+        period_ms: 1000
         receivers: [RPI]
       - id: 82
         name: EL_HEATER_CURRENT_A
@@ -1152,14 +1152,16 @@ groups:
         legacy: VAR_EL_HEATER_CURRENT
         unit: A
         legacy_scale: 100
-        period_ms: 3000
+        period_ms: 1000
         log_s: 10
+        desc: "computed: switched coils x U / R, no measurement"
         receivers: [RPI]
       - id: 83
         name: EL_HEATER_CONS_WH
         field: ConsToday_Wh
         legacy: VAR_EL_HEATER_CONS
         unit: Wh
+        desc: "integral of switched coils x U^2 / R"
         period_ms: 3000
         log_s: 60
         agg: delta
@@ -1193,7 +1195,7 @@ groups:
         field: Power_W
         legacy: VAR_BOILER_POWER
         unit: W
-        period_ms: 3000
+        period_ms: 1000
         log_s: 60
         receivers: [RPI]
       - id: 99
