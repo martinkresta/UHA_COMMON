@@ -32,7 +32,8 @@
 #   agg           UhaGatePy only: avg (default, mean over log_s) | delta (daily/total counter, the increment
 #                 per interval is stored; a drop below half = reset). On an array: every element
 #                 | event (one row per change into the `events` table, no log_s; for States)
-#   power_w       documentation only: electrical load of a light / output in W (not used yet)
+#   power_w       power of the light at 100 % in W, measured (DC/DC output, incl. wiring and fuse losses);
+#                 used by Grafana/web for the lights consumption (UhaGatePy uha2.json); 0 = not counted
 #   ELM rule      ELM.c writes power to (energy id + 10): CONS_x_WH id N -> POW_x_W id N+10 (validator checks it)
 #
 # Commands (section `commands:` at the end, CMD_spec.md section 5): requests RPi -> ELECON -> CAN 0x200 + target
@@ -1688,7 +1689,7 @@ groups:
             field: LoftWest_pct
             type: uint32
             unit: '%'
-            power_w: 12
+            power_w: 22.2
             period_ms: 20000
             agg: event
             receivers: [RPI]
@@ -1697,7 +1698,7 @@ groups:
             field: LoftEast1_pct
             type: uint32
             unit: '%'
-            power_w: 12
+            power_w: 17.6
             period_ms: 20000
             agg: event
             receivers: [RPI]
@@ -1706,7 +1707,7 @@ groups:
             field: LoftEast2_pct
             type: uint32
             unit: '%'
-            power_w: 12
+            power_w: 18.3
             period_ms: 20000
             agg: event
             receivers: [RPI]
@@ -1715,7 +1716,7 @@ groups:
             field: BedroomSouth_pct
             type: uint32
             unit: '%'
-            power_w: 12
+            power_w: 7.6
             period_ms: 20000
             agg: event
             receivers: [RPI]
@@ -1724,7 +1725,7 @@ groups:
             field: BedroomNorth_pct
             type: uint32
             unit: '%'
-            power_w: 12
+            power_w: 8.9
             period_ms: 20000
             agg: event
             receivers: [RPI]
@@ -1733,7 +1734,7 @@ groups:
             field: Bathroom_pct
             type: uint32
             unit: '%'
-            power_w: 12
+            power_w: 17.1
             period_ms: 20000
             agg: event
             receivers: [RPI]
@@ -1742,7 +1743,7 @@ groups:
             field: StairSteps_pct
             type: uint32
             unit: '%'
-            power_w: 12
+            power_w: 25.6
             period_ms: 20000
             agg: event
             receivers: [RPI]
@@ -1751,7 +1752,7 @@ groups:
             field: Stairs_pct
             type: uint32
             unit: '%'
-            power_w: 12
+            power_w: 0   # output disconnected
             period_ms: 20000
             agg: event
             receivers: [RPI]
@@ -1760,7 +1761,7 @@ groups:
             field: Hallway_pct
             type: uint32
             unit: '%'
-            power_w: 12
+            power_w: 20.3
             period_ms: 20000
             agg: event
             receivers: [RPI]
@@ -1769,7 +1770,7 @@ groups:
             field: LivingRoom_pct
             type: uint32
             unit: '%'
-            power_w: 12
+            power_w: 8.5
             period_ms: 20000
             agg: event
             receivers: [RPI]
@@ -1778,7 +1779,7 @@ groups:
             field: DiningRoom_pct
             type: uint32
             unit: '%'
-            power_w: 12
+            power_w: 7.2
             period_ms: 20000
             agg: event
             receivers: [RPI]
@@ -1787,7 +1788,7 @@ groups:
             field: Kitchen_pct
             type: uint32
             unit: '%'
-            power_w: 12
+            power_w: 10.2
             period_ms: 20000
             agg: event
             receivers: [RPI]
@@ -1815,7 +1816,7 @@ groups:
             field: Washbasin_pct
             type: uint32
             unit: '%'
-            power_w: 12
+            power_w: 8.0
             period_ms: 20000
             agg: event
             receivers: [RPI]
@@ -1824,7 +1825,7 @@ groups:
             field: KitchenCounter_pct
             type: uint32
             unit: '%'
-            power_w: 12
+            power_w: 30.5
             period_ms: 20000
             agg: event
             receivers: [RPI]
@@ -1896,6 +1897,7 @@ groups:
             field: ExteriorLight_pct
             type: uint32
             unit: '%'
+            power_w: 0   # photocell-switched lamps, not counted
             period_ms: 20000
             agg: event
             receivers: [RPI]
@@ -1904,7 +1906,7 @@ groups:
             field: Kolarna_pct
             type: uint32
             unit: '%'
-            power_w: 12
+            power_w: 24.0
             period_ms: 20000
             agg: event
             receivers: [RPI]
@@ -1913,7 +1915,7 @@ groups:
             field: Sklep_pct
             type: uint32
             unit: '%'
-            power_w: 12
+            power_w: 24.0
             period_ms: 20000
             agg: event
             receivers: [RPI]
@@ -1949,6 +1951,7 @@ groups:
             field: ExteriorLight_pct
             type: uint32
             unit: '%'
+            power_w: 0   # photocell-switched lamps, not counted
             period_ms: 20000
             agg: event
             receivers: [RPI]

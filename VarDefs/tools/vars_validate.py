@@ -60,7 +60,7 @@ KNOWN_VAR_KEYS = {"id", "name", "field", "legacy", "type", "enum", "unit", "lega
                   "period_ms", "timeout_ms", "on_can", "count", "receivers", "desc",
                   "log_s", "agg",   # log_s / agg: UhaGatePy DB logging only, not used by the FW
                   "send",           # periodic | on_change (VMF_ON_CHANGE), also on groups
-                  "power_w"}        # documentation only (load of a light / output), not used yet
+                  "power_w"}        # light power at 100 % in W (UhaGatePy: Grafana / web lights consumption), not used by the FW
 AGG_MODES = ("avg", "delta", "event")
 KNOWN_DEFAULT_KEYS = (KNOWN_VAR_KEYS - {"id", "name", "field"}) | {"producer"}
 RECEIVE_ONLY_NODES = {"RPI"}
