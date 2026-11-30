@@ -134,7 +134,7 @@ groups:
             field: Power_W
             legacy: VAR_BAT_POWER_W
             unit: W
-            period_ms: 5000
+            period_ms: 1000
             log_s: 10
             on_can: false
             receivers: [RPI]
@@ -145,7 +145,7 @@ groups:
             field: Power_W
             legacy: VAR_SOLAR_POWER_W
             unit: W
-            period_ms: 3000
+            period_ms: 1000
             log_s: 10
             on_can: false
             receivers: [RPI]
@@ -271,7 +271,7 @@ groups:
         legacy: VAR_BMS2_CURRENT_A10
         unit: A
         legacy_scale: 10
-        period_ms: 3000
+        period_ms: 1000
         log_s: 10
         on_can: false
         receivers: [RPI]
@@ -281,7 +281,7 @@ groups:
         legacy: VAR_BMS2_VOLTAGE_V10
         unit: V
         legacy_scale: 10
-        period_ms: 3000
+        period_ms: 1000
         log_s: 60
         on_can: false
         receivers: [RPI]
@@ -342,7 +342,7 @@ groups:
         legacy: VAR_BMS3_CURRENT_A10
         unit: A
         legacy_scale: 10
-        period_ms: 3000
+        period_ms: 1000
         log_s: 10
         on_can: false
         receivers: [RPI]
@@ -352,7 +352,7 @@ groups:
         legacy: VAR_BMS3_VOLTAGE_V10
         unit: V
         legacy_scale: 10
-        period_ms: 3000
+        period_ms: 1000
         log_s: 60
         on_can: false
         receivers: [RPI]
@@ -457,7 +457,7 @@ groups:
         legacy: VAR_MPPT_SOLAR_CURRENT_A10
         unit: A
         legacy_scale: 10
-        period_ms: 3000
+        period_ms: 1000
         on_can: false
         receivers: [RPI]
       - id: 47
@@ -519,7 +519,7 @@ groups:
         legacy: VAR_SHUNT_PCK2_CURRENT_A100
         unit: A
         legacy_scale: 100
-        period_ms: 5000
+        period_ms: 1000
         log_s: 10
         on_can: false
         receivers: [RPI]
@@ -536,7 +536,7 @@ groups:
             legacy: VAR_STRG1_SOC
             unit: '%'
             legacy_scale: 100
-            period_ms: 2000
+            period_ms: 1000
             log_s: 60
             on_can: false
             receivers: [RPI]
@@ -545,7 +545,7 @@ groups:
             field: Power_W
             legacy: VAR_STRG1_POWER_W
             unit: W
-            period_ms: 2000
+            period_ms: 1000
             log_s: 10
             on_can: false
             receivers: [RPI]
@@ -555,7 +555,7 @@ groups:
             legacy: VAR_STRG1_CURRENT_A10
             unit: A
             legacy_scale: 10
-            period_ms: 2000
+            period_ms: 1000
             log_s: 10
             on_can: false
             receivers: [RPI]
@@ -599,7 +599,7 @@ groups:
             legacy: VAR_STRG1_VOLTAGE_V10
             unit: V
             legacy_scale: 10
-            period_ms: 2000
+            period_ms: 1000
             log_s: 60
             on_can: false
             receivers: [RPI]
@@ -610,7 +610,7 @@ groups:
             field: Power_W
             legacy: VAR_LLOAD1_POWER_W
             unit: W
-            period_ms: 2000
+            period_ms: 1000
             log_s: 10
             on_can: false
             receivers: [RPI]
@@ -631,7 +631,7 @@ groups:
             field: Power_W
             legacy: VAR_LPV1_POWER_W
             unit: W
-            period_ms: 2000
+            period_ms: 1000
             log_s: 10
             on_can: false
             receivers: [RPI]
@@ -772,7 +772,7 @@ groups:
         field: AcPower_W
         legacy: VAR_AXPERT_AC_POWER_W
         unit: W
-        period_ms: 3000
+        period_ms: 1000
         log_s: 10
         receivers: [RPI]
       - id: 280
@@ -780,14 +780,14 @@ groups:
         field: BatCharging_A
         legacy: VAR_AXPERT_BAT_CHARGING_A
         unit: A
-        period_ms: 3000
+        period_ms: 1000
         receivers: [RPI]
       - id: 281
         name: AXPERT_BAT_DISCHARGING_A
         field: BatDischarging_A
         legacy: VAR_AXPERT_BAT_DISCHARGING_A
         unit: A
-        period_ms: 3000
+        period_ms: 1000
         receivers: [RPI]
       - id: 282
         name: AXPERT_BAT_VOLTAGE_V
@@ -795,7 +795,7 @@ groups:
         legacy: VAR_AXPERT_BAT_VOLTAGE_V10
         unit: V
         legacy_scale: 10
-        period_ms: 3000
+        period_ms: 1000
         log_s: 60
         receivers: [RPI]
       - id: 283
@@ -803,7 +803,7 @@ groups:
         field: Pv1Power_W
         legacy: VAR_AXPERT_PVS1_W
         unit: W
-        period_ms: 3000
+        period_ms: 1000
         log_s: 10
         receivers: [RPI]
       - id: 284
@@ -812,7 +812,7 @@ groups:
         legacy: VAR_AXPERT_PVS1_V10
         unit: V
         legacy_scale: 10
-        period_ms: 3000
+        period_ms: 1000
         log_s: 60
         receivers: [RPI]
       - id: 285
@@ -821,14 +821,14 @@ groups:
         legacy: VAR_AXPERT_PVS1_A10
         unit: A
         legacy_scale: 10
-        period_ms: 3000
+        period_ms: 1000
         receivers: [RPI]
       - id: 286
         name: AXPERT_PVS2_W
         field: Pv2Power_W
         legacy: VAR_AXPERT_PVS2_W
         unit: W
-        period_ms: 3000
+        period_ms: 1000
         log_s: 10
         receivers: [RPI]
       - id: 287
@@ -837,7 +837,7 @@ groups:
         legacy: VAR_AXPERT_PVS2_V10
         unit: V
         legacy_scale: 10
-        period_ms: 3000
+        period_ms: 1000
         log_s: 60
         receivers: [RPI]
       - id: 288
@@ -846,14 +846,14 @@ groups:
         legacy: VAR_AXPERT_PVS2_A10
         unit: A
         legacy_scale: 10
-        period_ms: 3000
+        period_ms: 1000
         receivers: [RPI]
       - id: 290
         name: AXPERT_BAT_POWER_W
         field: BatPower_W
         legacy: VAR_AXPERT_BAT_POWER_W
         unit: W
-        period_ms: 5000
+        period_ms: 1000
         log_s: 10
         receivers: [RPI]
       - id: 291
@@ -861,7 +861,7 @@ groups:
         field: BatCurrent_A
         legacy: VAR_AXPERT_BAT_CURRENT_A
         unit: A
-        period_ms: 5000
+        period_ms: 1000
         log_s: 10
         receivers: [RPI]
       - id: 292
@@ -869,7 +869,7 @@ groups:
         field: SolarPower_W
         legacy: VAR_AXPERT_SOLAR_W
         unit: W
-        period_ms: 5000
+        period_ms: 1000
         log_s: 10
         receivers: [RPI]
       - id: 293
@@ -886,7 +886,7 @@ groups:
         field: LoadPower_W
         legacy: VAR_AXPERT_LOAD_W
         unit: W
-        period_ms: 5000
+        period_ms: 1000
         log_s: 10
         receivers: [RPI]
 
@@ -931,7 +931,7 @@ groups:
             field: Ac300Power_W
             legacy: VAR_POW_AC300_W
             unit: W
-            period_ms: 3000
+            period_ms: 1000
             log_s: 10
             on_can: false
             receivers: [RPI]
@@ -940,7 +940,7 @@ groups:
             field: Ac3kwPower_W
             legacy: VAR_POW_AC3KW_W
             unit: W
-            period_ms: 3000
+            period_ms: 1000
             log_s: 10
             on_can: false
             receivers: [RPI]
@@ -949,7 +949,7 @@ groups:
             field: Ac5kwPower_W
             legacy: VAR_POW_AC5KW_W
             unit: W
-            period_ms: 3000
+            period_ms: 1000
             log_s: 10
             on_can: false
             receivers: [RPI]
@@ -1061,14 +1061,14 @@ groups:
             field: KitchenAPower_W
             legacy: VAR_POW_KITCHEN_A_W
             unit: W
-            period_ms: 5000
+            period_ms: 1000
             on_can: false
           - id: 79
             name: POW_KITCHEN_B_W
             field: KitchenBPower_W
             legacy: VAR_POW_KITCHEN_B_W
             unit: W
-            period_ms: 5000
+            period_ms: 1000
             on_can: false
       EleconD:
         producer: ELECON_D
@@ -1114,7 +1114,7 @@ groups:
             field: EvsePower_W
             legacy: VAR_POW_EVSE_W
             unit: W
-            period_ms: 5000
+            period_ms: 1000
             log_s: 10
             receivers: [RPI]
           - id: 272
@@ -1122,7 +1122,7 @@ groups:
             field: HeatingPower_W
             legacy: VAR_POW_WS_HEATING_W
             unit: W
-            period_ms: 5000
+            period_ms: 1000
             log_s: 10
             receivers: [RPI]
 
