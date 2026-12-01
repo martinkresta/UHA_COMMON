@@ -1738,7 +1738,7 @@ groups:
             period_ms: 20000
             agg: event
             receivers: [RPI]
-          - id: 406   # OUT7 podstupne
+          - id: 406   # OUT8 podstupne
             name: ST_LIGHT_STAIR_STEPS
             field: StairSteps_pct
             type: uint32
@@ -1747,7 +1747,7 @@ groups:
             period_ms: 20000
             agg: event
             receivers: [RPI]
-          - id: 407   # OUT8 schody
+          - id: 407   # OUT7 schody (odpojeno)
             name: ST_LIGHT_STAIRS
             field: Stairs_pct
             type: uint32
@@ -2213,7 +2213,7 @@ commands:   # command channel (CMD_spec.md); requests to the target node, feedba
     unit: '%'
     state: ST_LIGHT_STAIR_STEPS
     category: light
-    desc: Stair steps (OUT7, podstupne) light, 0 = off, 100 = on
+    desc: Stair steps (OUT8, podstupne) light, 0 = off, 100 = on
   - id: 208
     name: CMD_LIGHT_STAIRS
     target: IOBOARD_U
@@ -2223,7 +2223,7 @@ commands:   # command channel (CMD_spec.md); requests to the target node, feedba
     unit: '%'
     state: ST_LIGHT_STAIRS
     category: light
-    desc: Stairs (OUT8, schody) light, 0 = off, 100 = on
+    desc: Stairs (OUT7, schody, disconnected) light, 0 = off, 100 = on
   - id: 209
     name: CMD_LIGHT_HALLWAY
     target: IOBOARD_U
