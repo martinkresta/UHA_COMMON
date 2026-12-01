@@ -32,7 +32,8 @@
 #   agg           UhaGatePy only: avg (default, mean over log_s) | delta (daily/total counter, the increment
 #                 per interval is stored; a drop below half = reset). On an array: every element
 #                 | event (one row per change into the `events` table, no log_s; for States)
-#   power_w       documentation only: electrical load of a light / output in W (not used yet)
+#   power_w       power of the light at 100 % in W, measured (DC/DC output, incl. wiring and fuse losses);
+#                 used by Grafana/web for the lights consumption (UhaGatePy uha2.json); 0 = not counted
 #   ELM rule      ELM.c writes power to (energy id + 10): CONS_x_WH id N -> POW_x_W id N+10 (validator checks it)
 #
 # Commands (section `commands:` at the end, CMD_spec.md section 5): requests RPi -> ELECON -> CAN 0x200 + target
@@ -134,7 +135,7 @@ groups:
             field: Power_W
             legacy: VAR_BAT_POWER_W
             unit: W
-            period_ms: 5000
+            period_ms: 1000
             log_s: 10
             on_can: false
             receivers: [RPI]
@@ -145,7 +146,7 @@ groups:
             field: Power_W
             legacy: VAR_SOLAR_POWER_W
             unit: W
-            period_ms: 3000
+            period_ms: 1000
             log_s: 10
             on_can: false
             receivers: [RPI]
@@ -271,7 +272,7 @@ groups:
         legacy: VAR_BMS2_CURRENT_A10
         unit: A
         legacy_scale: 10
-        period_ms: 3000
+        period_ms: 1000
         log_s: 10
         on_can: false
         receivers: [RPI]
@@ -281,7 +282,7 @@ groups:
         legacy: VAR_BMS2_VOLTAGE_V10
         unit: V
         legacy_scale: 10
-        period_ms: 3000
+        period_ms: 1000
         log_s: 60
         on_can: false
         receivers: [RPI]
@@ -342,7 +343,7 @@ groups:
         legacy: VAR_BMS3_CURRENT_A10
         unit: A
         legacy_scale: 10
-        period_ms: 3000
+        period_ms: 1000
         log_s: 10
         on_can: false
         receivers: [RPI]
@@ -352,7 +353,7 @@ groups:
         legacy: VAR_BMS3_VOLTAGE_V10
         unit: V
         legacy_scale: 10
-        period_ms: 3000
+        period_ms: 1000
         log_s: 60
         on_can: false
         receivers: [RPI]
@@ -457,7 +458,7 @@ groups:
         legacy: VAR_MPPT_SOLAR_CURRENT_A10
         unit: A
         legacy_scale: 10
-        period_ms: 3000
+        period_ms: 1000
         on_can: false
         receivers: [RPI]
       - id: 47
@@ -519,7 +520,7 @@ groups:
         legacy: VAR_SHUNT_PCK2_CURRENT_A100
         unit: A
         legacy_scale: 100
-        period_ms: 5000
+        period_ms: 1000
         log_s: 10
         on_can: false
         receivers: [RPI]
@@ -536,7 +537,7 @@ groups:
             legacy: VAR_STRG1_SOC
             unit: '%'
             legacy_scale: 100
-            period_ms: 2000
+            period_ms: 1000
             log_s: 60
             on_can: false
             receivers: [RPI]
@@ -545,7 +546,7 @@ groups:
             field: Power_W
             legacy: VAR_STRG1_POWER_W
             unit: W
-            period_ms: 2000
+            period_ms: 1000
             log_s: 10
             on_can: false
             receivers: [RPI]
@@ -555,7 +556,7 @@ groups:
             legacy: VAR_STRG1_CURRENT_A10
             unit: A
             legacy_scale: 10
-            period_ms: 2000
+            period_ms: 1000
             log_s: 10
             on_can: false
             receivers: [RPI]
@@ -599,10 +600,10 @@ groups:
             legacy: VAR_STRG1_VOLTAGE_V10
             unit: V
             legacy_scale: 10
-            period_ms: 2000
+            period_ms: 1000
             log_s: 60
-            on_can: false
-            receivers: [RPI]
+            on_can: true    # TECHM ELHEATER: coil current / power from U (feature/elheater-power)
+            receivers: [TECHM, RPI]
       Load:
         vars:
           - id: 308
@@ -610,7 +611,7 @@ groups:
             field: Power_W
             legacy: VAR_LLOAD1_POWER_W
             unit: W
-            period_ms: 2000
+            period_ms: 1000
             log_s: 10
             on_can: false
             receivers: [RPI]
@@ -631,7 +632,7 @@ groups:
             field: Power_W
             legacy: VAR_LPV1_POWER_W
             unit: W
-            period_ms: 2000
+            period_ms: 1000
             log_s: 10
             on_can: false
             receivers: [RPI]
@@ -772,7 +773,7 @@ groups:
         field: AcPower_W
         legacy: VAR_AXPERT_AC_POWER_W
         unit: W
-        period_ms: 3000
+        period_ms: 1000
         log_s: 10
         receivers: [RPI]
       - id: 280
@@ -780,14 +781,14 @@ groups:
         field: BatCharging_A
         legacy: VAR_AXPERT_BAT_CHARGING_A
         unit: A
-        period_ms: 3000
+        period_ms: 1000
         receivers: [RPI]
       - id: 281
         name: AXPERT_BAT_DISCHARGING_A
         field: BatDischarging_A
         legacy: VAR_AXPERT_BAT_DISCHARGING_A
         unit: A
-        period_ms: 3000
+        period_ms: 1000
         receivers: [RPI]
       - id: 282
         name: AXPERT_BAT_VOLTAGE_V
@@ -795,7 +796,7 @@ groups:
         legacy: VAR_AXPERT_BAT_VOLTAGE_V10
         unit: V
         legacy_scale: 10
-        period_ms: 3000
+        period_ms: 1000
         log_s: 60
         receivers: [RPI]
       - id: 283
@@ -803,7 +804,7 @@ groups:
         field: Pv1Power_W
         legacy: VAR_AXPERT_PVS1_W
         unit: W
-        period_ms: 3000
+        period_ms: 1000
         log_s: 10
         receivers: [RPI]
       - id: 284
@@ -812,7 +813,7 @@ groups:
         legacy: VAR_AXPERT_PVS1_V10
         unit: V
         legacy_scale: 10
-        period_ms: 3000
+        period_ms: 1000
         log_s: 60
         receivers: [RPI]
       - id: 285
@@ -821,14 +822,14 @@ groups:
         legacy: VAR_AXPERT_PVS1_A10
         unit: A
         legacy_scale: 10
-        period_ms: 3000
+        period_ms: 1000
         receivers: [RPI]
       - id: 286
         name: AXPERT_PVS2_W
         field: Pv2Power_W
         legacy: VAR_AXPERT_PVS2_W
         unit: W
-        period_ms: 3000
+        period_ms: 1000
         log_s: 10
         receivers: [RPI]
       - id: 287
@@ -837,7 +838,7 @@ groups:
         legacy: VAR_AXPERT_PVS2_V10
         unit: V
         legacy_scale: 10
-        period_ms: 3000
+        period_ms: 1000
         log_s: 60
         receivers: [RPI]
       - id: 288
@@ -846,14 +847,14 @@ groups:
         legacy: VAR_AXPERT_PVS2_A10
         unit: A
         legacy_scale: 10
-        period_ms: 3000
+        period_ms: 1000
         receivers: [RPI]
       - id: 290
         name: AXPERT_BAT_POWER_W
         field: BatPower_W
         legacy: VAR_AXPERT_BAT_POWER_W
         unit: W
-        period_ms: 5000
+        period_ms: 1000
         log_s: 10
         receivers: [RPI]
       - id: 291
@@ -861,7 +862,7 @@ groups:
         field: BatCurrent_A
         legacy: VAR_AXPERT_BAT_CURRENT_A
         unit: A
-        period_ms: 5000
+        period_ms: 1000
         log_s: 10
         receivers: [RPI]
       - id: 292
@@ -869,7 +870,7 @@ groups:
         field: SolarPower_W
         legacy: VAR_AXPERT_SOLAR_W
         unit: W
-        period_ms: 5000
+        period_ms: 1000
         log_s: 10
         receivers: [RPI]
       - id: 293
@@ -886,7 +887,7 @@ groups:
         field: LoadPower_W
         legacy: VAR_AXPERT_LOAD_W
         unit: W
-        period_ms: 5000
+        period_ms: 1000
         log_s: 10
         receivers: [RPI]
 
@@ -931,7 +932,7 @@ groups:
             field: Ac300Power_W
             legacy: VAR_POW_AC300_W
             unit: W
-            period_ms: 3000
+            period_ms: 1000
             log_s: 10
             on_can: false
             receivers: [RPI]
@@ -940,7 +941,7 @@ groups:
             field: Ac3kwPower_W
             legacy: VAR_POW_AC3KW_W
             unit: W
-            period_ms: 3000
+            period_ms: 1000
             log_s: 10
             on_can: false
             receivers: [RPI]
@@ -949,7 +950,7 @@ groups:
             field: Ac5kwPower_W
             legacy: VAR_POW_AC5KW_W
             unit: W
-            period_ms: 3000
+            period_ms: 1000
             log_s: 10
             on_can: false
             receivers: [RPI]
@@ -1061,14 +1062,14 @@ groups:
             field: KitchenAPower_W
             legacy: VAR_POW_KITCHEN_A_W
             unit: W
-            period_ms: 5000
+            period_ms: 1000
             on_can: false
           - id: 79
             name: POW_KITCHEN_B_W
             field: KitchenBPower_W
             legacy: VAR_POW_KITCHEN_B_W
             unit: W
-            period_ms: 5000
+            period_ms: 1000
             on_can: false
       EleconD:
         producer: ELECON_D
@@ -1114,7 +1115,7 @@ groups:
             field: EvsePower_W
             legacy: VAR_POW_EVSE_W
             unit: W
-            period_ms: 5000
+            period_ms: 1000
             log_s: 10
             receivers: [RPI]
           - id: 272
@@ -1122,7 +1123,7 @@ groups:
             field: HeatingPower_W
             legacy: VAR_POW_WS_HEATING_W
             unit: W
-            period_ms: 5000
+            period_ms: 1000
             log_s: 10
             receivers: [RPI]
 
@@ -1144,7 +1145,7 @@ groups:
         field: Load_A
         legacy: VAR_EL_HEATER_POWER
         unit: A
-        period_ms: 3000
+        period_ms: 1000
         receivers: [RPI]
       - id: 82
         name: EL_HEATER_CURRENT_A
@@ -1152,14 +1153,16 @@ groups:
         legacy: VAR_EL_HEATER_CURRENT
         unit: A
         legacy_scale: 100
-        period_ms: 3000
+        period_ms: 1000
         log_s: 10
+        desc: "computed: switched coils x U / R, no measurement"
         receivers: [RPI]
       - id: 83
         name: EL_HEATER_CONS_WH
         field: ConsToday_Wh
         legacy: VAR_EL_HEATER_CONS
         unit: Wh
+        desc: "integral of switched coils x U^2 / R"
         period_ms: 3000
         log_s: 60
         agg: delta
@@ -1193,7 +1196,7 @@ groups:
         field: Power_W
         legacy: VAR_BOILER_POWER
         unit: W
-        period_ms: 3000
+        period_ms: 1000
         log_s: 60
         receivers: [RPI]
       - id: 99
@@ -1686,7 +1689,7 @@ groups:
             field: LoftWest_pct
             type: uint32
             unit: '%'
-            power_w: 12
+            power_w: 22.2
             period_ms: 20000
             agg: event
             receivers: [RPI]
@@ -1695,7 +1698,7 @@ groups:
             field: LoftEast1_pct
             type: uint32
             unit: '%'
-            power_w: 12
+            power_w: 17.6
             period_ms: 20000
             agg: event
             receivers: [RPI]
@@ -1704,7 +1707,7 @@ groups:
             field: LoftEast2_pct
             type: uint32
             unit: '%'
-            power_w: 12
+            power_w: 18.3
             period_ms: 20000
             agg: event
             receivers: [RPI]
@@ -1713,7 +1716,7 @@ groups:
             field: BedroomSouth_pct
             type: uint32
             unit: '%'
-            power_w: 12
+            power_w: 7.6
             period_ms: 20000
             agg: event
             receivers: [RPI]
@@ -1722,7 +1725,7 @@ groups:
             field: BedroomNorth_pct
             type: uint32
             unit: '%'
-            power_w: 12
+            power_w: 8.9
             period_ms: 20000
             agg: event
             receivers: [RPI]
@@ -1731,25 +1734,25 @@ groups:
             field: Bathroom_pct
             type: uint32
             unit: '%'
-            power_w: 12
+            power_w: 17.1
             period_ms: 20000
             agg: event
             receivers: [RPI]
-          - id: 406   # OUT7 podstupne
+          - id: 406   # OUT8 podstupne
             name: ST_LIGHT_STAIR_STEPS
             field: StairSteps_pct
             type: uint32
             unit: '%'
-            power_w: 12
+            power_w: 25.6
             period_ms: 20000
             agg: event
             receivers: [RPI]
-          - id: 407   # OUT8 schody
+          - id: 407   # OUT7 schody (odpojeno)
             name: ST_LIGHT_STAIRS
             field: Stairs_pct
             type: uint32
             unit: '%'
-            power_w: 12
+            power_w: 0   # output disconnected
             period_ms: 20000
             agg: event
             receivers: [RPI]
@@ -1758,7 +1761,7 @@ groups:
             field: Hallway_pct
             type: uint32
             unit: '%'
-            power_w: 12
+            power_w: 20.3
             period_ms: 20000
             agg: event
             receivers: [RPI]
@@ -1767,7 +1770,7 @@ groups:
             field: LivingRoom_pct
             type: uint32
             unit: '%'
-            power_w: 12
+            power_w: 8.5
             period_ms: 20000
             agg: event
             receivers: [RPI]
@@ -1776,7 +1779,7 @@ groups:
             field: DiningRoom_pct
             type: uint32
             unit: '%'
-            power_w: 12
+            power_w: 7.2
             period_ms: 20000
             agg: event
             receivers: [RPI]
@@ -1785,7 +1788,7 @@ groups:
             field: Kitchen_pct
             type: uint32
             unit: '%'
-            power_w: 12
+            power_w: 10.2
             period_ms: 20000
             agg: event
             receivers: [RPI]
@@ -1813,7 +1816,7 @@ groups:
             field: Washbasin_pct
             type: uint32
             unit: '%'
-            power_w: 12
+            power_w: 8.0
             period_ms: 20000
             agg: event
             receivers: [RPI]
@@ -1822,7 +1825,7 @@ groups:
             field: KitchenCounter_pct
             type: uint32
             unit: '%'
-            power_w: 12
+            power_w: 30.5
             period_ms: 20000
             agg: event
             receivers: [RPI]
@@ -1894,6 +1897,7 @@ groups:
             field: ExteriorLight_pct
             type: uint32
             unit: '%'
+            power_w: 0   # photocell-switched lamps, not counted
             period_ms: 20000
             agg: event
             receivers: [RPI]
@@ -1902,7 +1906,7 @@ groups:
             field: Kolarna_pct
             type: uint32
             unit: '%'
-            power_w: 12
+            power_w: 24.0
             period_ms: 20000
             agg: event
             receivers: [RPI]
@@ -1911,7 +1915,7 @@ groups:
             field: Sklep_pct
             type: uint32
             unit: '%'
-            power_w: 12
+            power_w: 24.0
             period_ms: 20000
             agg: event
             receivers: [RPI]
@@ -1947,6 +1951,7 @@ groups:
             field: ExteriorLight_pct
             type: uint32
             unit: '%'
+            power_w: 0   # photocell-switched lamps, not counted
             period_ms: 20000
             agg: event
             receivers: [RPI]
@@ -2208,7 +2213,7 @@ commands:   # command channel (CMD_spec.md); requests to the target node, feedba
     unit: '%'
     state: ST_LIGHT_STAIR_STEPS
     category: light
-    desc: Stair steps (OUT7, podstupne) light, 0 = off, 100 = on
+    desc: Stair steps (OUT8, podstupne) light, 0 = off, 100 = on
   - id: 208
     name: CMD_LIGHT_STAIRS
     target: IOBOARD_U
@@ -2218,7 +2223,7 @@ commands:   # command channel (CMD_spec.md); requests to the target node, feedba
     unit: '%'
     state: ST_LIGHT_STAIRS
     category: light
-    desc: Stairs (OUT8, schody) light, 0 = off, 100 = on
+    desc: Stairs (OUT7, schody, disconnected) light, 0 = off, 100 = on
   - id: 209
     name: CMD_LIGHT_HALLWAY
     target: IOBOARD_U
@@ -2305,7 +2310,7 @@ commands:   # command channel (CMD_spec.md); requests to the target node, feedba
     type: float
     min: 5
     max: 25
-    step: 0.5
+    step: 0.1
     unit: '°C'
     state: ST_UP_REQ_DAY_C
     category: heating
@@ -2316,7 +2321,7 @@ commands:   # command channel (CMD_spec.md); requests to the target node, feedba
     type: float
     min: 5
     max: 25
-    step: 0.5
+    step: 0.1
     unit: '°C'
     state: ST_UP_REQ_NIGHT_C
     category: heating
@@ -2327,7 +2332,7 @@ commands:   # command channel (CMD_spec.md); requests to the target node, feedba
     type: float
     min: 5
     max: 25
-    step: 0.5
+    step: 0.1
     unit: '°C'
     state: ST_DOWN_REQ_DAY_C
     category: heating
@@ -2338,7 +2343,7 @@ commands:   # command channel (CMD_spec.md); requests to the target node, feedba
     type: float
     min: 5
     max: 25
-    step: 0.5
+    step: 0.1
     unit: '°C'
     state: ST_DOWN_REQ_NIGHT_C
     category: heating
@@ -2349,7 +2354,7 @@ commands:   # command channel (CMD_spec.md); requests to the target node, feedba
     type: float
     min: 150
     max: 250
-    step: 5
+    step: 1
     unit: '°C'
     state: ST_EXHAUST_SET_C
     category: heating
@@ -2381,7 +2386,7 @@ commands:   # command channel (CMD_spec.md); requests to the target node, feedba
     type: float
     min: 0
     max: 15
-    step: 0.5
+    step: 1
     unit: '°C'
     state: ST_AKUPACK_SET_DAY_C
     category: heating
@@ -2392,7 +2397,7 @@ commands:   # command channel (CMD_spec.md); requests to the target node, feedba
     type: float
     min: 0
     max: 15
-    step: 0.5
+    step: 1
     unit: '°C'
     state: ST_AKUPACK_SET_NIGHT_C
     category: heating

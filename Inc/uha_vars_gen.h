@@ -11,7 +11,7 @@
 
 #define VARS_COUNT         312
 #define VAR_MAX_ID         513
-#define VARS_ON_CAN_COUNT  199
+#define VARS_ON_CAN_COUNT  200
 #define VARS_ON_CHANGE_COUNT 50
 
 /* ---- variable ids ---- */
