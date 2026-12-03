@@ -1906,7 +1906,7 @@ groups:
             field: Kolarna_pct
             type: uint32
             unit: '%'
-            power_w: 24.0
+            power_w: 14.9   # measured 2026-12-01: 0.621 A x 24 V at the DC/DC output
             period_ms: 20000
             agg: event
             receivers: [RPI]
@@ -1915,7 +1915,7 @@ groups:
             field: Sklep_pct
             type: uint32
             unit: '%'
-            power_w: 24.0
+            power_w: 17.6   # measured 2026-12-01: 0.733 A x 24 V at the DC/DC output
             period_ms: 20000
             agg: event
             receivers: [RPI]
